@@ -1,7 +1,7 @@
 # Classification de chiffres manuscrits (`digits`) — Régression Logistique Multi-classes *from scratch*
 
-Projet réalisé dans le cadre du cours **Mathématiques pour les data sciences** (ENSISA - 2A IR).
-Superviseur et Professeur : Joël Dion
+Projet réalisé dans le cadre du cours **Mathématiques pour les data sciences** (ENSISA - 2A IR).  
+Superviseur et Professeur : Joël Dion  
 Elèves : Marius Keltz, Grégory Runser et Julien Koerber
 
 ---
