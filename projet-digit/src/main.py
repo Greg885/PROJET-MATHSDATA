@@ -7,7 +7,7 @@ from sklearn.metrics import accuracy_score, classification_report
 
 
 def main():
-  ensure_dir("results")
+  ensure_dir("../results")
 
   # 1. Chargement et préparation des données (80% train, 20% test)
   X_train, X_test, y_train, y_test, X_test_raw = load_and_prepare_data(
@@ -19,7 +19,7 @@ def main():
   pas_a_tester = [1e-5, 1e-4, 5e-4, 1e-3]
   modeles = {}
   for delta in pas_a_tester:
-    print(f"\n--- Entraînement avec delta_0 = {delta} ---")
+    print(f"\nEntraînement avec delta_0 = {delta}")
     clf = LogisticRegressionMultiClass(
         learning_rate=delta, n_iterations=1500, epsilon=1e-3
     )
@@ -27,8 +27,8 @@ def main():
     acc_train = accuracy_score(y_train, clf.predict(X_train))
     acc_test = accuracy_score(y_test, clf.predict(X_test))
     print(
-        f"Accuracy Train : {acc_train:.4f} | Accuracy Test : {acc_test:.4f} |"
-        f" Loss finale : {clf.loss_history[-1]:.2f}"
+        f"Précision de Train : {acc_train:.4f} | Précision de Test : {acc_test:.4f} \n"
+        f"Perte finale : {clf.loss_history[-1]:.2f}\n"
     )
     modeles[f"DELTA = {delta}"] = clf
 
@@ -45,21 +45,21 @@ def main():
   sk_model.fit(X_train, y_train)
   y_pred_sklearn = sk_model.predict(X_test)
 
-  print("--- RÉSULTATS COMPARATIFS ---")
+  print("Résultats comparatifs: ")
   print(
-      f"Accuracy Test (Notre modèle)  : {accuracy_score(y_test, y_pred_custom):.4f}"
+      f" Précision de notre modèle: {accuracy_score(y_test, y_pred_custom):.4f}"
   )
   print(
-      f"Accuracy Test (Scikit-Learn)  : {accuracy_score(y_test, y_pred_sklearn):.4f}"
+      f" Précision du modèle de Sickit learn: {accuracy_score(y_test, y_pred_sklearn):.4f}"
   )
-  print("\nRapport détaillé par classe (Notre modèle) :")
+  print("\nRapport détaillé par classe de notre modèle: \n")
   print(classification_report(y_test, y_pred_custom))
 
   # 4. Génération des graphiques d'analyse
   plot_confusion_matrices(y_test, y_pred_custom, y_pred_sklearn)
   plot_learned_weights(best_model.Theta)
   plot_misclassified(X_test_raw, y_test, y_pred_custom, probas_custom)
-  print("\nToutes les figures ont été générées dans le dossier 'results/'.")
+  print("Les figures sont enregistrées dans le dossier results \n")
 
 
 if __name__ == "__main__":

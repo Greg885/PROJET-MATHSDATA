@@ -1,7 +1,7 @@
 import os
 import matplotlib.pyplot as plt
 import numpy as np
-from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, classification_report, confusion_matrix
+from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, confusion_matrix
 
 
 def ensure_dir(directory="results"):
@@ -9,6 +9,7 @@ def ensure_dir(directory="results"):
     os.makedirs(directory)
 
 
+# Trace la courbe d'apprentissage avec entropie croisée
 def plot_loss_curve(models_dict, save_path="results/courbe_apprentissage.png"):
   plt.figure(figsize=(8, 5))
   for label, model in models_dict.items():
@@ -24,6 +25,7 @@ def plot_loss_curve(models_dict, save_path="results/courbe_apprentissage.png"):
   plt.close()
 
 
+# Affiche les matrices de confusion du modèle maison et de scikit-learn
 def plot_confusion_matrices(
     y_test, y_pred_custom, y_pred_sklearn, save_dir="results"
 ):
@@ -52,10 +54,8 @@ def plot_confusion_matrices(
   plt.close()
 
 
+# Visualise les poids appris pour interpréter ce que le modèle a appris
 def plot_learned_weights(Theta, save_path="results/poids_classes_theta.png"):
-  """Visualise les coefficients (theta_1^c, ..., theta_64^c) sous forme d'images 8x8."""
-  # 1. constrained_layout=True gère automatiquement l'espace avec la colorbar et le suptitle
-  # 2. figsize élargi (14, 5.5) pour donner de l'air entre les 5 colonnes
   fig, axes = plt.subplots(2, 5, figsize=(14, 5.5), constrained_layout=True)
 
   weights_pixels = Theta[:, 1:]
@@ -64,7 +64,6 @@ def plot_learned_weights(Theta, save_path="results/poids_classes_theta.png"):
   for c, ax in enumerate(axes.flat):
     img_weights = weights_pixels[c].reshape(8, 8)
     im = ax.imshow(img_weights, cmap="RdBu_r", vmin=-vmax, vmax=vmax)
-    # 3. Police légèrement réduite (fontsize=10) pour éviter que les titres voisins se touchent
     ax.set_title(f"Classe {c} (biais={Theta[c, 0]:.2f})", fontsize=10, pad=6)
     ax.axis("off")
 
@@ -72,7 +71,7 @@ def plot_learned_weights(Theta, save_path="results/poids_classes_theta.png"):
       im,
       ax=axes.ravel().tolist(),
       shrink=0.8,
-      pad=0.02,  # Ajoute une petite marge entre les graphiques et la barre
+      pad=0.02,
       label="Valeur du coefficient θ_j^c",
   )
 
@@ -82,11 +81,11 @@ def plot_learned_weights(Theta, save_path="results/poids_classes_theta.png"):
       fontsize=13,
   )
 
-  # bbox_inches="tight" garantit qu'aucun texte n'est coupé sur les bords lors de l'export
   plt.savefig(save_path, dpi=300, bbox_inches="tight")
   plt.close()
 
 
+# Affiche les images mal classées avec la classe vraie, la classe prédite et la probabilité associée
 def plot_misclassified(
     X_test_raw,
     y_test,
@@ -94,7 +93,7 @@ def plot_misclassified(
     probas,
     save_path="results/erreurs_classification.png",
 ):
-  """Affiche jusqu'à 10 images mal classées avec leur probabilité prédite."""
+# Affichage des images mal classées avec la proba prédite
   errors_idx = np.where(y_test != y_pred)[0]
   n_show = min(10, len(errors_idx))
 

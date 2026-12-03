@@ -8,7 +8,7 @@ def load_and_prepare_data(test_size=0.2, random_state=42):
   X_raw = digits.data 
   y_raw = digits.target
 
-  # Découpage Train / Test (stratifié pour garder la même proportion de chaque chiffre)
+  # Découpage Train / Test
   X_train_raw, X_test_raw, y_train, y_test = train_test_split(
       X_raw, y_raw, test_size=test_size, random_state=random_state, stratify=y_raw
   )
@@ -16,7 +16,7 @@ def load_and_prepare_data(test_size=0.2, random_state=42):
   # Standardisation : x_norm = (x - mean) / std
   mean = np.mean(X_train_raw, axis=0)
   std = np.std(X_train_raw, axis=0)
-  # Éviter la division par zéro pour les pixels toujours noirs (std == 0)
+  # Éviter la division par zéro pour les pixels toujours noirs
   std_safe = np.where(std == 0, 1.0, std)
 
   X_train_norm = (X_train_raw - mean) / std_safe
