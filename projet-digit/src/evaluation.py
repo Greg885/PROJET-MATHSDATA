@@ -10,7 +10,6 @@ def ensure_dir(directory="results"):
 
 
 def plot_loss_curve(models_dict, save_path="results/courbe_apprentissage.png"):
-  """Compare l'évolution de l'entropie croisée E(Theta) pour différents pas delta."""
   plt.figure(figsize=(8, 5))
   for label, model in models_dict.items():
     plt.plot(model.loss_history, label=label, linewidth=2)
@@ -28,7 +27,6 @@ def plot_loss_curve(models_dict, save_path="results/courbe_apprentissage.png"):
 def plot_confusion_matrices(
     y_test, y_pred_custom, y_pred_sklearn, save_dir="results"
 ):
-  """Génère les matrices de confusion côte à côte."""
   fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 
   cm_custom = confusion_matrix(y_test, y_pred_custom)
@@ -56,29 +54,36 @@ def plot_confusion_matrices(
 
 def plot_learned_weights(Theta, save_path="results/poids_classes_theta.png"):
   """Visualise les coefficients (theta_1^c, ..., theta_64^c) sous forme d'images 8x8."""
-  fig, axes = plt.subplots(2, 5, figsize=(12, 5))
-  # On ignore la colonne 0 (le biais theta_0^c) pour afficher les 64 pixels
+  # 1. constrained_layout=True gère automatiquement l'espace avec la colorbar et le suptitle
+  # 2. figsize élargi (14, 5.5) pour donner de l'air entre les 5 colonnes
+  fig, axes = plt.subplots(2, 5, figsize=(14, 5.5), constrained_layout=True)
+
   weights_pixels = Theta[:, 1:]
   vmax = np.max(np.abs(weights_pixels))
 
   for c, ax in enumerate(axes.flat):
     img_weights = weights_pixels[c].reshape(8, 8)
     im = ax.imshow(img_weights, cmap="RdBu_r", vmin=-vmax, vmax=vmax)
-    ax.set_title(f"Classe {c} (biais={Theta[c, 0]:.2f})")
+    # 3. Police légèrement réduite (fontsize=10) pour éviter que les titres voisins se touchent
+    ax.set_title(f"Classe {c} (biais={Theta[c, 0]:.2f})", fontsize=10, pad=6)
     ax.axis("off")
 
   fig.colorbar(
       im,
       ax=axes.ravel().tolist(),
       shrink=0.8,
+      pad=0.02,  # Ajoute une petite marge entre les graphiques et la barre
       label="Valeur du coefficient θ_j^c",
   )
-  plt.suptitle(
+
+  fig.suptitle(
       "Interprétation des poids appris par classe (Rouge = positif, Bleu ="
       " négatif)",
       fontsize=13,
   )
-  plt.savefig(save_path, dpi=300)
+
+  # bbox_inches="tight" garantit qu'aucun texte n'est coupé sur les bords lors de l'export
+  plt.savefig(save_path, dpi=300, bbox_inches="tight")
   plt.close()
 
 
