@@ -7,15 +7,14 @@ from sklearn.metrics import accuracy_score, classification_report
 
 
 def main():
-  ensure_dir("../results")
-
-  # 1. Chargement et préparation des données (80% train, 20% test)
+  ensure_dir("results")
+  #préparation des données
   X_train, X_test, y_train, y_test, X_test_raw = load_and_prepare_data(
       test_size=0.2, random_state=42
   )
   print(f"Taille Train : {X_train.shape} | Taille Test : {X_test.shape}")
 
-  # 2. Étude de l'influence du pas delta_0
+  # étude de tout les deltas que l'on teste
   pas_a_tester = [1e-5, 1e-4, 5e-4, 1e-3]
   modeles = {}
   for delta in pas_a_tester:
@@ -32,7 +31,7 @@ def main():
     )
     modeles[f"DELTA = {delta}"] = clf
 
-  # Sauvegarde de la courbe de convergence
+  # Courbe de convergence
   plot_loss_curve(modeles)
 
   # On sélectionne notre meilleur modèle
@@ -40,7 +39,7 @@ def main():
   y_pred_custom = best_model.predict(X_test)
   probas_custom = best_model.predict_proba(X_test)
 
-  # 3. Comparaison avec Scikit-Learn
+  # On compare avec le modèle de scikit-learn
   sk_model = LogisticRegression(fit_intercept=False, C=np.inf, max_iter=1500)
   sk_model.fit(X_train, y_train)
   y_pred_sklearn = sk_model.predict(X_test)
@@ -55,7 +54,7 @@ def main():
   print("\nRapport détaillé par classe de notre modèle: \n")
   print(classification_report(y_test, y_pred_custom))
 
-  # 4. Génération des graphiques d'analyse
+  # Génération des figures 
   plot_confusion_matrices(y_test, y_pred_custom, y_pred_sklearn)
   plot_learned_weights(best_model.Theta)
   plot_misclassified(X_test_raw, y_test, y_pred_custom, probas_custom)

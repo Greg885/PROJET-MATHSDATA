@@ -54,7 +54,7 @@ def plot_confusion_matrices(
   plt.close()
 
 
-# Visualise les poids appris pour interpréter ce que le modèle a appris
+# visualise les poids appris pour interpréter ce que le modèle a appris
 def plot_learned_weights(Theta, save_path="results/poids_classes_theta.png"):
   fig, axes = plt.subplots(2, 5, figsize=(14, 5.5), constrained_layout=True)
 
@@ -85,7 +85,7 @@ def plot_learned_weights(Theta, save_path="results/poids_classes_theta.png"):
   plt.close()
 
 
-# Affiche les images mal classées avec la classe vraie, la classe prédite et la probabilité associée
+# affiche les images mal classées
 def plot_misclassified(
     X_test_raw,
     y_test,
